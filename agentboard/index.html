@@ -525,16 +525,16 @@
             <figure class="shot">
               <div class="shot__frame shot__frame--light">
                 <img
-                  src="assets/screenshots/inicio-light-1280.webp"
-                  srcset="assets/screenshots/inicio-light-640.webp 640w, assets/screenshots/inicio-light-1280.webp 1280w"
+                  src="assets/screenshots/inicio-1280.webp"
+                  srcset="assets/screenshots/inicio-640.webp 640w, assets/screenshots/inicio-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   decoding="async"
-                  alt="Resumen con los seis KPI, el gasto diario por agente y «Hoy en directo»"
+                  alt="Overview con los seis KPI, el gasto diario por agente y «Today, live»"
                 />
               </div>
-              <figcaption>El Resumen, con el periodo de 30 días y la comparación activa.</figcaption>
+              <figcaption>El Resumen, con el periodo completo y sin comparación.</figcaption>
             </figure>
             <h3>Los seis KPI</h3>
             <div class="table-wrap">
@@ -543,12 +543,12 @@
                   <tr><th>KPI</th><th>Qué muestra</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Coste</td><td>USD del periodo y número de llamadas</td></tr>
-                  <tr><td>Sesiones</td><td>Número de sesiones y coste por sesión</td></tr>
+                  <tr><td>Cost</td><td>USD del periodo y número de llamadas</td></tr>
+                  <tr><td>Sessions</td><td>Número de sesiones y coste por sesión</td></tr>
                   <tr><td>Cache hit</td><td>Porcentaje de entrada servida desde caché, con tokens leídos y escritos; la variación va en puntos</td></tr>
-                  <tr><td>Ahorro por caché</td><td>Lo que habría costado esa entrada a precio normal</td></tr>
+                  <tr><td>Cache savings</td><td>Lo que habría costado esa entrada a precio normal</td></tr>
                   <tr><td>Burn rate</td><td>Gasto de los últimos 60 minutos, en USD/hora</td></tr>
-                  <tr><td>Gasto del mes</td><td>Lo gastado y la proyección a fin de mes; con presupuesto, el porcentaje usado y si lo superará</td></tr>
+                  <tr><td>This month</td><td>Lo gastado y la proyección a fin de mes; con presupuesto, el porcentaje usado y si lo superará</td></tr>
                 </tbody>
               </table>
             </div>
@@ -560,7 +560,7 @@
             <h3>Gasto diario</h3>
             <p>
               Columnas apiladas por agente, con el total de cada uno en la leyenda y la línea discontinua
-              del periodo anterior. Con «Hoy» pasa a 24 barras por hora, y si el rango supera 400 días se
+              del periodo anterior. Con «Today» pasa a 24 barras por hora, y si el rango supera 400 días se
               agrupa por meses.
             </p>
             <h3>Hoy en directo</h3>
@@ -568,7 +568,7 @@
               <li>Siempre muestra hoy, sea cual sea el periodo (respeta los filtros de agente y proyecto).</li>
               <li>Gasto desde las 00:00 y su variación frente a ayer a la misma hora.</li>
               <li>Ritmo de la última hora en $/h y gasto por hora del día.</li>
-              <li>«Activa ahora» si una sesión tuvo actividad en los últimos 15 minutos; si no, «Última sesión · hace X». Un clic abre su detalle.</li>
+              <li>«Active now» si una sesión tuvo actividad en los últimos 15 minutos; si no, «Last session · X ago». Un clic abre su detalle.</li>
               <li>Se refresca con cada dato nuevo y cada 30 segundos, solo si la ventana está visible.</li>
             </ul>
             <h3>Los tres paneles inferiores</h3>
@@ -613,7 +613,7 @@
                   srcset="assets/screenshots/docs/daily-640.webp 640w, assets/screenshots/docs/daily-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   loading="lazy"
                   decoding="async"
                   alt="Daily Activity con la tabla por día y el gráfico de gasto"
@@ -628,7 +628,7 @@
                   srcset="assets/screenshots/docs/agent-640.webp 640w, assets/screenshots/docs/agent-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   loading="lazy"
                   decoding="async"
                   alt="By Agent con la tabla, el reparto y el ranking por agente"
@@ -643,7 +643,7 @@
                   srcset="assets/screenshots/docs/project-640.webp 640w, assets/screenshots/docs/project-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   loading="lazy"
                   decoding="async"
                   alt="By Project con el coste, el overhead y el reparto por proyecto"
@@ -654,68 +654,53 @@
             <figure class="shot">
               <div class="shot__frame shot__frame--light">
                 <img
-                  src="assets/screenshots/docs/shell-1280.webp"
-                  srcset="assets/screenshots/docs/shell-640.webp 640w, assets/screenshots/docs/shell-1280.webp 1280w"
+                  src="assets/screenshots/docs/model-1280.webp"
+                  srcset="assets/screenshots/docs/model-640.webp 640w, assets/screenshots/docs/model-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   loading="lazy"
                   decoding="async"
-                  alt="Shell Commands con los comandos más usados y sus errores"
+                  alt="By Model con la tabla, el reparto y el ranking por modelo"
                 />
               </div>
-              <figcaption>Shell Commands.</figcaption>
+              <figcaption>By Model.</figcaption>
             </figure>
             <figure class="shot">
               <div class="shot__frame shot__frame--light">
                 <img
-                  src="assets/screenshots/docs/skills-1280.webp"
-                  srcset="assets/screenshots/docs/skills-640.webp 640w, assets/screenshots/docs/skills-1280.webp 1280w"
+                  src="assets/screenshots/docs/tools-1280.webp"
+                  srcset="assets/screenshots/docs/tools-640.webp 640w, assets/screenshots/docs/tools-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   loading="lazy"
                   decoding="async"
-                  alt="Skills y Agents con los usos y el coste de cada skill"
+                  alt="Tools con los usos, errores y porcentaje de error de cada herramienta nativa"
                 />
               </div>
-              <figcaption>Skills &amp; Agents.</figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot__frame shot__frame--light">
-                <img
-                  src="assets/screenshots/docs/mcp-1280.webp"
-                  srcset="assets/screenshots/docs/mcp-640.webp 640w, assets/screenshots/docs/mcp-1280.webp 1280w"
-                  sizes="(min-width: 60rem) 50rem, 100vw"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="MCP Servers con el uso y los errores por servidor"
-                />
-              </div>
-              <figcaption>MCP Servers.</figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot__frame shot__frame--light">
-                <img
-                  src="assets/screenshots/docs/agents-1280.webp"
-                  srcset="assets/screenshots/docs/agents-640.webp 640w, assets/screenshots/docs/agents-1280.webp 1280w"
-                  sizes="(min-width: 60rem) 50rem, 100vw"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Agent Types con el coste de los subagentes por tipo"
-                />
-              </div>
-              <figcaption>Agent Types.</figcaption>
+              <figcaption>Tools.</figcaption>
             </figure>
           </section>
 
           <section id="proyectos" class="doc-section" aria-labelledby="proyectos-t">
             <p class="eyebrow">Usar la app</p>
             <h2 id="proyectos-t">Proyectos y sesiones</h2>
+            <figure class="shot">
+              <div class="shot__frame shot__frame--light">
+                <img
+                  src="assets/screenshots/docs/projects-1280.webp"
+                  srcset="assets/screenshots/docs/projects-640.webp 640w, assets/screenshots/docs/projects-1280.webp 1280w"
+                  sizes="(min-width: 60rem) 50rem, 100vw"
+                  width="1280"
+                  height="753"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Listado de proyectos con sus agentes, ramas, sesiones, tiempo activo y coste"
+                />
+              </div>
+              <figcaption>Listado de proyectos.</figcaption>
+            </figure>
             <h3>Listado de proyectos</h3>
             <ul>
               <li>KPI: coste medio por proyecto, el más caro y su porcentaje, tiempo activo total y cuántos tienen compactaciones.</li>
@@ -723,21 +708,6 @@
               <li>Vistas rápidas: Todos, Más caros (el 25 % superior), Con compactación y Con subagentes.</li>
               <li>Columnas: proyecto, agentes, ramas, modelo principal, sesiones, tiempo activo, turnos, compactaciones, caché y coste.</li>
             </ul>
-            <figure class="shot">
-              <div class="shot__frame shot__frame--light">
-                <img
-                  src="assets/screenshots/docs/project-detail-1280.webp"
-                  srcset="assets/screenshots/docs/project-detail-640.webp 640w, assets/screenshots/docs/project-detail-1280.webp 1280w"
-                  sizes="(min-width: 60rem) 50rem, 100vw"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Detalle de un proyecto con su coste acumulado, actividades y sesiones"
-                />
-              </div>
-              <figcaption>Detalle de un proyecto.</figcaption>
-            </figure>
             <h3>Detalle de un proyecto</h3>
             <ul>
               <li>KPI: coste, sesiones ($/sesión), turnos ($/turno), tiempo activo, cache hit y compactaciones (marcado a partir de 3).</li>
@@ -745,21 +715,6 @@
               <li>Sesiones de 25 en 25, ordenables por inicio, agente, rama, modelo, duración, turnos, compactaciones o coste.</li>
               <li>Ramas, y herramientas con su latencia típica (p50) y lenta (p95).</li>
             </ul>
-            <figure class="shot">
-              <div class="shot__frame shot__frame--light">
-                <img
-                  src="assets/screenshots/docs/session-detail-1280.webp"
-                  srcset="assets/screenshots/docs/session-detail-640.webp 640w, assets/screenshots/docs/session-detail-1280.webp 1280w"
-                  sizes="(min-width: 60rem) 50rem, 100vw"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Detalle de una sesión con su coste acumulado y sus turnos"
-                />
-              </div>
-              <figcaption>Detalle de una sesión.</figcaption>
-            </figure>
             <h3>Detalle de una sesión</h3>
             <ul>
               <li>Muestra la sesión entera, sin recortar por el periodo elegido.</li>
@@ -781,7 +736,7 @@
                   srcset="assets/screenshots/docs/pricing-640.webp 640w, assets/screenshots/docs/pricing-1280.webp 1280w"
                   sizes="(min-width: 60rem) 50rem, 100vw"
                   width="1280"
-                  height="800"
+                  height="753"
                   loading="lazy"
                   decoding="async"
                   alt="Precios y presupuestos con la tabla de precios por modelo y los modelos sin precio"
@@ -792,9 +747,9 @@
             <h3>Precios por modelo</h3>
             <ul>
               <li>Cinco precios por modelo, en USD por millón de tokens: entrada, salida, lectura de caché, escritura de caché de 5 minutos y de 1 hora.</li>
-              <li>Cada precio indica su origen: Por defecto, Editado, Coste del agente, Falta precio o Sin guardar.</li>
+              <li>Cada precio indica su origen: Default, Edited, Agent's cost, Missing price o Unsaved.</li>
               <li>Un cambio recalcula al momento todos los costes, en la app y en el servidor MCP, sin volver a leer los logs.</li>
-              <li>Los modelos sin precio cuentan como $0 y se avisan con «Completar precios», que te lleva al primer campo vacío.</li>
+              <li>Los modelos sin precio cuentan como $0 y se avisan con «Fill in prices», que te lleva al primer campo vacío.</li>
               <li>Puedes añadir un modelo por nombre, descartar o restablecer cada uno, o restaurar todos los valores por defecto.</li>
               <li>Se aceptan números con coma decimal; un campo vacío cuenta como 0.</li>
             </ul>
@@ -807,7 +762,7 @@
             <ul>
               <li><strong>Mensual</strong> y <strong>diario</strong>, en USD, con su barra de progreso (naranja desde el 80 %, roja desde el 100 %). El mensual se compara con la proyección del mes; el diario, con lo gastado hoy.</li>
               <li><strong>Por proyecto o por agente</strong>, en USD al mes, comparados también con su proyección.</li>
-              <li>Opciones: «Notificar al llegar al 80 %», «Notificar al superar el 100 %» y «Mostrar el gasto de hoy en la bandeja».</li>
+              <li>Opciones: «Notify at 80%», «Notify above 100%» y «Show today's spend in the tray».</li>
             </ul>
             <p>Los precios editados y los presupuestos se guardan en <code>settings.json</code>.</p>
           </section>
@@ -815,24 +770,8 @@
           <section id="ajustes" class="doc-section" aria-labelledby="ajustes-t">
             <p class="eyebrow">Usar la app</p>
             <h2 id="ajustes-t">Ajustes</h2>
-            <figure class="shot">
-              <div class="shot__frame shot__frame--light">
-                <img
-                  src="assets/screenshots/docs/settings-1280.webp"
-                  srcset="assets/screenshots/docs/settings-640.webp 640w, assets/screenshots/docs/settings-1280.webp 1280w"
-                  sizes="(min-width: 60rem) 50rem, 100vw"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Diálogo de Ajustes con las pestañas Tema, Idioma, Datos y Exportar"
-                />
-              </div>
-              <figcaption>Ajustes, pestaña Tema.</figcaption>
-            </figure>
+            <p>AgentBoard usa un único tema oscuro («Grafito»); no hay opción de tema claro.</p>
             <dl>
-              <dt>Tema</dt>
-              <dd>Sistema, Claro u Oscuro. El oscuro usa acento ámbar y el claro, azul.</dd>
               <dt>Idioma</dt>
               <dd>Sistema, Español, English, Português o Français. «Sistema» elige español, portugués o francés si es el idioma del sistema, y si no, inglés.</dd>
               <dt>Datos</dt>
@@ -865,10 +804,6 @@
               <li>Un clic en el icono abre el panel de hoy (en algunos escritorios Linux solo desde el menú).</li>
               <li>Al cerrar la ventana la app sigue en segundo plano y mantiene los datos al día.</li>
             </ul>
-            <figure class="shot">
-              <img src="assets/screenshots/docs/tray.webp" width="380" height="560" loading="lazy" decoding="async" alt="Panel de hoy de la bandeja con el gasto de hoy, el ritmo, la sesión activa y los proyectos de hoy" style="max-width: 16rem; border-radius: var(--radius-md); box-shadow: var(--shadow-lg)" />
-              <figcaption>El panel de hoy de la bandeja.</figcaption>
-            </figure>
             <p>
               El <strong>panel de hoy</strong> es una ventana pequeña que se abre junto al cursor (en
               Wayland, arriba a la derecha) y se oculta al perder el foco. Muestra «Hoy en directo», los
@@ -954,21 +889,6 @@
               (Coding), shell (Testing o Shell), lectura y búsqueda (Exploration), web (Research),
               delegación (Delegation) u otra (General).
             </p>
-            <figure class="shot">
-              <div class="shot__frame shot__frame--light">
-                <img
-                  src="assets/screenshots/activity-light-1280.webp"
-                  srcset="assets/screenshots/activity-light-640.webp 640w, assets/screenshots/activity-light-1280.webp 1280w"
-                  sizes="(min-width: 60rem) 50rem, 100vw"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  alt="By Activity con el coste, los turnos y el 1-shot por actividad"
-                />
-              </div>
-              <figcaption>By Activity.</figcaption>
-            </figure>
           </section>
 
           <section id="tabla-precios" class="doc-section" aria-labelledby="tabla-precios-t">
@@ -976,15 +896,17 @@
             <h2 id="tabla-precios-t">Precios por defecto</h2>
             <p>
               USD por millón de tokens. Los de Claude y OpenAI salen de sus tablas oficiales (revisadas el
-              9 de octubre de 2026); los de Gemini son aproximados. No se modelan los recargos por
+              4 de diciembre de 2026); los de Gemini son aproximados. No se modelan los recargos por
               contexto largo. Tus precios editados sustituyen a estos para todas las fechas.
             </p>
+            <h3>Claude</h3>
             <div class="table-wrap">
               <table class="doc-table">
                 <thead>
                   <tr><th>Modelo</th><th>Entrada</th><th>Salida</th><th>Lect. caché</th><th>Escr. 5 min</th><th>Escr. 1 h</th></tr>
                 </thead>
                 <tbody>
+                  <tr><td>claude-fable-5-2, claude-mythos-5-2</td><td>8</td><td>40</td><td>0,20</td><td>10</td><td>16</td></tr>
                   <tr><td>claude-fable-5-1, claude-mythos-5-1</td><td>10</td><td>50</td><td>0,25</td><td>12,5</td><td>20</td></tr>
                   <tr><td>claude-fable-5, claude-mythos-5</td><td>10</td><td>50</td><td>1</td><td>12,5</td><td>20</td></tr>
                   <tr><td>claude-opus-5-5</td><td>4</td><td>20</td><td>0,20</td><td>5</td><td>8</td></tr>
@@ -996,23 +918,54 @@
                   <tr><td>claude-haiku-5-5</td><td>0,10</td><td>0,50</td><td>0,01</td><td>0,125</td><td>0,20</td></tr>
                   <tr><td>claude-haiku-4-5</td><td>1</td><td>5</td><td>0,1</td><td>1,25</td><td>2</td></tr>
                   <tr><td>claude-3-5-haiku</td><td>0,8</td><td>4</td><td>0,08</td><td>1</td><td>1,6</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>GPT y OpenAI</h3>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Modelo</th><th>Entrada</th><th>Salida</th><th>Lect. caché</th><th>Escr. 5 min</th><th>Escr. 1 h</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>gpt-6.2-astra</td><td>8</td><td>40</td><td>0,40</td><td>10</td><td>—</td></tr>
+                  <tr><td>gpt-6.2-sol</td><td>2</td><td>10</td><td>0,10</td><td>2,5</td><td>—</td></tr>
                   <tr><td>gpt-6-astra</td><td>10</td><td>50</td><td>1</td><td>12,5</td><td>—</td></tr>
                   <tr><td>gpt-6.1-sol</td><td>2</td><td>10</td><td>0,10</td><td>2,5</td><td>—</td></tr>
+                  <tr><td>gpt-6.1-terra</td><td>1</td><td>5</td><td>0,05</td><td>1,25</td><td>—</td></tr>
                   <tr><td>gpt-6-sol</td><td>2</td><td>10</td><td>0,2</td><td>2,5</td><td>—</td></tr>
                   <tr><td>gpt-6-luna</td><td>0,10</td><td>0,50</td><td>0,01</td><td>0,125</td><td>—</td></tr>
-                  <tr><td>gpt-5.6-sol</td><td>4</td><td>20</td><td>0,40</td><td>5</td><td>—</td></tr>
+                  <tr><td>gpt-5.6-sol</td><td>5</td><td>30</td><td>0,50</td><td>6,25</td><td>—</td></tr>
                   <tr><td>gpt-5.6-terra</td><td>2</td><td>12</td><td>0,20</td><td>2,5</td><td>—</td></tr>
                   <tr><td>gpt-5.6-luna</td><td>0,20</td><td>1,20</td><td>0,02</td><td>0,25</td><td>—</td></tr>
                   <tr><td>gpt-5.5-pro</td><td>30</td><td>180</td><td>—</td><td>—</td><td>—</td></tr>
                   <tr><td>gpt-5.5</td><td>5</td><td>30</td><td>0,5</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5.4-pro</td><td>30</td><td>180</td><td>—</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5.4</td><td>2,5</td><td>15</td><td>0,25</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5.4-mini</td><td>0,75</td><td>4,5</td><td>0,075</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5.4-nano</td><td>0,20</td><td>1,25</td><td>0,02</td><td>—</td><td>—</td></tr>
                   <tr><td>gpt-5.3-codex</td><td>1,75</td><td>14</td><td>0,175</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5.2-pro</td><td>21</td><td>168</td><td>—</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5.2</td><td>1,75</td><td>14</td><td>0,175</td><td>—</td><td>—</td></tr>
                   <tr><td>gpt-5, gpt-5-codex, gpt-5.1, gpt-5.1-codex, -codex-max, gpt-5.2-codex</td><td>1,25</td><td>10</td><td>0,125</td><td>—</td><td>—</td></tr>
+                  <tr><td>gpt-5-pro</td><td>15</td><td>120</td><td>—</td><td>—</td><td>—</td></tr>
                   <tr><td>gpt-5.1-codex-mini, gpt-5-mini</td><td>0,25</td><td>2</td><td>0,025</td><td>—</td><td>—</td></tr>
                   <tr><td>gpt-5-nano</td><td>0,05</td><td>0,4</td><td>0,005</td><td>—</td><td>—</td></tr>
+                  <tr><td>o3-pro</td><td>20</td><td>80</td><td>—</td><td>—</td><td>—</td></tr>
                   <tr><td>o3</td><td>2</td><td>8</td><td>0,5</td><td>—</td><td>—</td></tr>
                   <tr><td>o3-mini</td><td>1,1</td><td>4,4</td><td>0,55</td><td>—</td><td>—</td></tr>
                   <tr><td>o4-mini</td><td>1,1</td><td>4,4</td><td>0,275</td><td>—</td><td>—</td></tr>
                   <tr><td>codex-mini-latest</td><td>1,5</td><td>6</td><td>0,375</td><td>—</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Gemini (aproximados)</h3>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Modelo</th><th>Entrada</th><th>Salida</th><th>Lect. caché</th><th>Escr. 5 min</th><th>Escr. 1 h</th></tr>
+                </thead>
+                <tbody>
                   <tr><td>gemini-2.5-pro</td><td>1,25</td><td>10</td><td>0,31</td><td>—</td><td>—</td></tr>
                   <tr><td>gemini-2.5-flash</td><td>0,30</td><td>2,50</td><td>0,075</td><td>—</td><td>—</td></tr>
                   <tr><td>gemini-2.5-flash-lite</td><td>0,10</td><td>0,40</td><td>0,025</td><td>—</td><td>—</td></tr>
