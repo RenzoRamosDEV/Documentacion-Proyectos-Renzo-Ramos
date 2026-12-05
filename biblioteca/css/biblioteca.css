@@ -15,18 +15,16 @@
 /* ---------- Marca ---------- */
 
 .brand__mark--logo {
-  overflow: hidden;
-  background: #110b0f;
-  box-shadow: 0 6px 16px -8px rgb(220 38 38 / 0.6);
+  overflow: visible;
+  background: none;
+  box-shadow: none;
 }
 
+/* El logotipo trae su propio marco: solo se le añade un brillo rojo suave. */
 .brand__mark--logo img {
   width: 100%;
   height: 100%;
-}
-
-.dark .brand__mark--logo {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  filter: drop-shadow(0 0 6px rgba(255, 32, 40, 0.45));
 }
 
 /* ---------- Cabecera de la página ---------- */
@@ -41,14 +39,14 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  padding-block: 4rem 0;
+  padding-block: 4rem;
 }
 
 .mosaic {
   position: absolute;
   inset: -30% -15%;
   z-index: -2;
-  opacity: 0.4;
+  opacity: 0.32;
   transform: rotate(-12deg);
   pointer-events: none;
 }
@@ -67,106 +65,126 @@
   object-fit: cover;
   object-position: top;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-sm);
 }
 
 .mosaic__veil {
   position: absolute;
   inset: 0;
   z-index: -1;
+  /* Oscuro a la izquierda, donde va el texto; el mosaico asoma a la derecha */
   background:
-    radial-gradient(ellipse 55% 60% at 50% 45%, var(--bg) 30%, transparent 85%),
+    linear-gradient(90deg, var(--bg) 35%, rgba(8, 8, 8, 0.75) 60%, transparent),
     linear-gradient(180deg, transparent 70%, var(--bg));
   pointer-events: none;
 }
 
+:root:not(.dark) .mosaic__veil {
+  background:
+    linear-gradient(90deg, var(--bg) 35%, rgba(247, 247, 247, 0.75) 60%, transparent),
+    linear-gradient(180deg, transparent 70%, var(--bg));
+}
+
 .hero__center {
+  /* Más estrecho que el resto de la página, como en la propuesta editorial */
+  width: min(100% - 2rem, 72rem);
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 1.25rem;
-  text-align: center;
+  text-align: left;
+}
+
+/* Rótulo sobre el título: línea roja + texto monoespaciado */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--brand-ink);
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--primary);
+}
+
+/* Botón principal del inicio: claro sobre oscuro, rojo al pasar el ratón */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.hero-cta:hover {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: var(--glow);
+}
+
+/* Redes como iconos cuadrados */
+.hero-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--fg-muted);
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.hero-icon:hover {
+  border-color: var(--primary);
+  color: var(--fg);
+  box-shadow: var(--glow-sm);
 }
 
 .hero__center .hero__claim {
-  max-width: 26ch;
+  max-width: 32rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--primary);
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.hero__claim strong {
+  color: var(--fg);
+  font-weight: 700;
 }
 
 .hero__center .hero__actions {
-  justify-content: center;
-}
-
-.scores {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  width: min(100%, 52rem);
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.score {
-  display: grid;
-  gap: 0.25rem;
-  padding: 1.25rem 1rem;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-md);
-}
-
-.score strong {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 7vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  background-image: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: var(--brand-600);
-  -webkit-text-fill-color: transparent;
-}
-
-.score span {
-  color: var(--fg-muted);
-  font-size: 0.9375rem;
-}
-
-.tech-marquee {
-  width: 100%;
-  margin-top: 3rem;
-  padding-block: 1.25rem 2.5rem;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.tech-marquee__track {
-  display: flex;
-  gap: 0.75rem;
-  width: max-content;
-}
-
-.tech-marquee__track span {
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  white-space: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 @media (min-width: 48rem) {
-  .scores {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .mosaic__grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -177,20 +195,11 @@
     animation: mosaic-drift 60s linear infinite;
   }
 
-  .tech-marquee__track {
-    animation: marquee 40s linear infinite;
-  }
 }
 
 @keyframes mosaic-drift {
   to {
     transform: translateY(-50%);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -215,6 +224,7 @@
   position: absolute;
   top: 50%;
   left: 0.875rem;
+  z-index: 1;
   color: var(--fg-muted);
   transform: translateY(-50%);
   pointer-events: none;
@@ -226,10 +236,14 @@
   padding: 0.625rem 1rem 0.625rem 2.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   color: var(--fg);
   font: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .search input::placeholder {
@@ -237,8 +251,9 @@
 }
 
 .search input:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: var(--glow-sm);
 }
 
 .filters {
@@ -257,17 +272,21 @@
   min-height: 2.5rem;
   padding: 0.375rem 0.875rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--fg-muted);
   font: inherit;
-  font-size: 0.9375rem;
+  font-family: var(--font-hud);
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     background-color 150ms ease,
     color 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .filter[hidden] {
@@ -279,9 +298,10 @@
 }
 
 .filter[aria-pressed='true'] {
-  border-color: transparent;
+  border-color: var(--primary);
   background: var(--brand-tint);
   color: var(--brand-ink);
+  box-shadow: var(--glow-sm);
 }
 
 .filter__count {
@@ -311,6 +331,10 @@
 
 .book {
   --book-accent: var(--accent-light, var(--primary));
+  --hud-corner: var(--book-accent);
+  background-color: var(--panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   display: grid;
   grid-template-rows: auto 1fr;
   overflow: hidden;
@@ -331,8 +355,11 @@
   display: block;
   overflow: hidden;
   padding: 1.25rem 1.25rem 0 1.5rem;
+  /* Esquina HUD superior izquierda (después del lomo) y tinte del color del proyecto */
   background:
-    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--book-accent) 18%, transparent), transparent 70%),
+    linear-gradient(var(--book-accent), var(--book-accent)) left 14px top 6px / 12px 1px no-repeat,
+    linear-gradient(var(--book-accent), var(--book-accent)) left 14px top 6px / 1px 12px no-repeat,
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--book-accent) 14%, transparent), transparent 70%),
     var(--bg-elevated);
   border-bottom: 1px solid var(--border);
 }
@@ -348,18 +375,19 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Barra de ventana: un indicador del color del proyecto y dos neutros */
 .book__frame::before {
   content: '';
   position: absolute;
-  top: 0.5rem;
+  top: 0.5625rem;
   left: 0.75rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #f87171;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 1px;
+  background: var(--book-accent);
   box-shadow:
-    0.875rem 0 0 #fbbf24,
-    1.75rem 0 0 #4ade80;
+    0.75rem 0 0 var(--border),
+    1.5rem 0 0 var(--border);
 }
 
 .book__frame img {
@@ -400,18 +428,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.125rem 0.625rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--book-accent) 14%, transparent);
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--book-accent) 40%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--book-accent) 12%, transparent);
   color: var(--fg);
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .badge::before {
   content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 1px;
   background: var(--book-accent);
 }
 
@@ -458,13 +492,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  color: var(--brand-ink);
+  color: var(--fg);
   font-weight: 700;
   text-decoration: none;
 }
 
 .book__read .icon {
+  color: var(--book-accent);
   transition: transform 200ms var(--ease-out);
+}
+
+/* Al pasar el ratón, la ficha se ilumina con el color de SU proyecto, nunca con el rojo. */
+.book::after {
+  box-shadow:
+    0 0 0 1px var(--book-accent),
+    0 0 22px -4px var(--book-accent);
+  box-shadow:
+    0 0 0 1px var(--book-accent),
+    0 0 22px -4px color-mix(in srgb, var(--book-accent) 45%, transparent);
+}
+
+.book:hover {
+  border-color: var(--book-accent);
 }
 
 .book:hover .book__read .icon {
@@ -502,6 +551,7 @@
   padding: 3rem 1.5rem;
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
+  background: var(--panel);
   text-align: center;
 }
 

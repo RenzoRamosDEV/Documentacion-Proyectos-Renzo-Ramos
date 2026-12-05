@@ -9,11 +9,8 @@
         try {
           stored = localStorage.getItem('biblioteca-theme')
         } catch (e) {}
-        var dark =
-          stored === 'dark' ||
-          (stored !== 'light' &&
-            typeof matchMedia === 'function' &&
-            matchMedia('(prefers-color-scheme: dark)').matches)
+        // La identidad de la Biblioteca es oscura: claro solo si el visitante lo eligió.
+        var dark = stored !== 'light'
         var root = document.documentElement
         root.classList.toggle('dark', dark)
         root.style.colorScheme = dark ? 'dark' : 'light'
@@ -25,7 +22,7 @@
       name="description"
       content="La documentación de los proyectos de Renzo Ramos, desarrollador e ingeniero de IA: AgentBoard, Booqi, Pokédex Retro y Brainy, explicados de punta a punta."
     />
-    <meta name="theme-color" content="#dc2626" />
+    <meta name="theme-color" content="#080808" />
     <link rel="canonical" href="https://docs.portafolio-renzoramos.com/biblioteca/" />
     <meta property="og:url" content="https://docs.portafolio-renzoramos.com/biblioteca/" />
     <meta property="og:type" content="website" />
@@ -141,11 +138,11 @@
   ]
 }
     </script>
-    <link rel="stylesheet" href="css/tokens.css?v=21" />
-    <link rel="stylesheet" href="css/base.css?v=21" />
-    <link rel="stylesheet" href="css/biblioteca.css?v=21" />
-    <script defer src="js/base.js?v=21"></script>
-    <script defer src="js/biblioteca.js?v=21"></script>
+    <link rel="stylesheet" href="css/tokens.css?v=25" />
+    <link rel="stylesheet" href="css/base.css?v=25" />
+    <link rel="stylesheet" href="css/biblioteca.css?v=25" />
+    <script defer src="js/base.js?v=25"></script>
+    <script defer src="js/biblioteca.js?v=25"></script>
   </head>
   <body>
     <svg class="sprite" aria-hidden="true" focusable="false">
@@ -228,42 +225,27 @@
         </div>
         <div class="mosaic__veil" aria-hidden="true"></div>
         <div class="container hero__center">
-          <p class="pill hero__enter">
-            <span class="pill__dot" aria-hidden="true"></span>
-            Documentación de mis proyectos
-          </p>
+          <p class="kicker hero__enter">Documentación de mis proyectos</p>
           <h1 id="hero-title" class="hero__title hero__enter">Biblioteca</h1>
           <p class="hero__claim hero__enter">
-            La documentación de los proyectos de Renzo Ramos,
-            <span class="text-gradient">desarrollador e ingeniero de IA.</span>
+            Los proyectos de <strong>Renzo Ramos</strong>, desarrollador e ingeniero de IA, explicados de lo que
+            hacen a cómo están hechos.
           </p>
           <div class="hero__actions hero__enter">
-            <a class="button button--primary" href="#proyectos">
-              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-list" /></svg>
+            <a class="hero-cta" href="#proyectos">
               Ver los proyectos
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow" /></svg>
             </a>
-            <a class="button button--secondary" href="https://portafolio-renzoramos.com/">
+            <a class="hero-icon" href="https://portafolio-renzoramos.com/" aria-label="Mi web">
               <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-globe" /></svg>
-              Mi web
             </a>
-            <a class="button button--secondary" href="https://github.com/RenzoRamosDEV">
+            <a class="hero-icon" href="https://github.com/RenzoRamosDEV" aria-label="GitHub">
               <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-github" /></svg>
-              GitHub
             </a>
-            <a class="button button--secondary" href="https://www.linkedin.com/in/renzoinv04/">
+            <a class="hero-icon" href="https://www.linkedin.com/in/renzoinv04/" aria-label="LinkedIn">
               <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-linkedin" /></svg>
-              LinkedIn
             </a>
           </div>
-          <ul class="scores hero__enter" data-scores role="list">
-            <li class="score"><strong data-stat="books">0</strong> <span data-stat-label="books">proyectos</span></li>
-            <li class="score"><strong data-stat="sections">0</strong> <span data-stat-label="sections">secciones</span></li>
-            <li class="score"><strong data-stat="captures">0</strong> <span data-stat-label="captures">capturas</span></li>
-            <li class="score"><strong data-stat="techs">0</strong> <span data-stat-label="techs">tecnologías</span></li>
-          </ul>
-        </div>
-        <div class="tech-marquee" aria-hidden="true">
-          <div class="tech-marquee__track" data-marquee></div>
         </div>
       </section>
 

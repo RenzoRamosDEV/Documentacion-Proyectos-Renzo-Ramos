@@ -1,76 +1,101 @@
+/*
+ * Tema global de la Biblioteca (identidad roja neón).
+ * Los componentes (base.css, biblioteca.css) solo usan estas variables; el color de cada
+ * proyecto llega aparte, por --accent-light / --accent-dark de su ficha.
+ */
+
+/* ---------- Tema claro (alternativo) ---------- */
+
 :root {
-  --brand-50: #fef2f2;
-  --brand-100: #fee2e2;
-  --brand-200: #fecaca;
-  --brand-300: #fca5a5;
-  --brand-400: #f87171;
-  --brand-500: #ef4444;
-  --brand-600: #dc2626;
-  --brand-700: #b91c1c;
-  --brand-800: #991b1b;
-  --brand-900: #7f1d1d;
-  --brand-950: #450a0a;
+  --brand-50: #fff1f1;
+  --brand-100: #ffdfe0;
+  --brand-200: #ffc4c6;
+  --brand-300: #ff9a9e;
+  --brand-400: #ff4545;
+  --brand-500: #ff2028;
+  --brand-600: #e00a13;
+  --brand-700: #a8000a;
+  --brand-800: #8a0009;
+  --brand-900: #6e0008;
+  --brand-950: #3d0004;
 
-  --bg: #ffffff;
-  --bg-elevated: #fdf8f8;
+  --bg: #f7f7f7;
+  --bg-elevated: #efefef;
   --surface: #ffffff;
-  --fg: #1f1416;
-  --fg-muted: #6b5c5f;
-  --border: #f0e2e3;
-  --primary: var(--brand-600);
+  --fg: #141414;
+  --fg-muted: #5a5a5a;
+  --border: rgba(168, 0, 10, 0.18);
+  --primary: #a8000a;
   --primary-fg: #ffffff;
-  --ring: var(--brand-500);
+  --primary-strong: #8a0009;
+  --ring: #ff2028;
 
-  --danger: #dc2626;
+  --brand-tint: rgba(255, 32, 40, 0.08);
+  --brand-ink: #a8000a;
+
+  --danger: #a8000a;
   --danger-fg: #ffffff;
   --success: #15803d;
   --warning: #b45309;
 
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 
-  --shadow-sm: 0 1px 2px rgb(127 29 29 / 0.06), 0 1px 3px rgb(127 29 29 / 0.08);
-  --shadow-md: 0 4px 12px -2px rgb(127 29 29 / 0.1), 0 2px 6px -2px rgb(127 29 29 / 0.08);
-  --shadow-lg: 0 18px 40px -12px rgb(127 29 29 / 0.22), 0 6px 16px -8px rgb(127 29 29 / 0.12);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.06);
+  --shadow-md: 0 4px 14px -6px rgba(20, 20, 20, 0.16);
+  --shadow-lg: 0 18px 36px -18px rgba(20, 20, 20, 0.3);
 
-  --glass: rgb(255 255 255 / 0.72);
-  --glass-border: rgb(220 38 38 / 0.12);
-  --gradient-brand: linear-gradient(135deg, var(--brand-600) 0%, #e11d48 55%, #f43f5e 100%);
-  --gradient-soft:
-    radial-gradient(1200px 600px at 10% -10%, rgb(239 68 68 / 0.1), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgb(244 63 94 / 0.07), transparent 60%);
-  --blob-a: rgb(239 68 68 / 0.24);
-  --blob-b: rgb(244 63 94 / 0.16);
-  --pattern-dot: rgb(220 38 38 / 0.1);
+  /* Paneles, HUD y brillo */
+  --panel: rgba(255, 255, 255, 0.8);
+  --hud-corner: #ff2028;
+  --grid-line: rgba(20, 20, 20, 0.045);
+  --glow: 0 0 18px rgba(255, 32, 40, 0.28);
+  --glow-sm: 0 0 10px rgba(255, 32, 40, 0.25);
+  --glow-text: 0 0 22px rgba(255, 32, 40, 0.22);
+
+  /* Compatibilidad con los nombres que ya usan los componentes */
+  --glass: var(--panel);
+  --glass-border: var(--border);
+  --gradient-brand: linear-gradient(135deg, #a8000a 0%, #e00a13 100%);
+  --gradient-soft: none;
+  --blob-a: transparent;
+  --blob-b: transparent;
+  --pattern-dot: var(--grid-line);
 }
 
-.dark {
-  --bg: #161214;
-  --bg-elevated: #1d181a;
-  --surface: #241e20;
-  --fg: #f5eff0;
-  --fg-muted: #b3a5a8;
-  --border: #33292c;
-  --primary: var(--brand-400);
-  --primary-fg: #161214;
+/* ---------- Tema oscuro (por defecto) ---------- */
 
-  --danger: #f87171;
-  --danger-fg: #161214;
+.dark {
+  --bg: #080808;
+  --bg-elevated: #111111;
+  --surface: #171717;
+  --fg: #f5f5f5;
+  --fg-muted: #929292;
+  --border: rgba(255, 40, 48, 0.20);
+  --primary: #ff2028;
+  --primary-fg: #080808;
+  --primary-strong: #a8000a;
+  --ring: #ff4545;
+
+  --brand-tint: rgba(255, 32, 40, 0.1);
+  --brand-ink: #ff4545;
+
+  --danger: #ff4545;
+  --danger-fg: #080808;
   --success: #4ade80;
   --warning: #fbbf24;
 
-  --shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.04);
-  --shadow-md: 0 0 0 1px rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.7);
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow-md: 0 10px 28px -14px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, 0.9);
 
-  --gradient-brand: linear-gradient(135deg, var(--brand-300) 0%, var(--brand-400) 50%, #fb7185 100%);
-  --glass: rgb(29 24 26 / 0.7);
-  --glass-border: rgb(255 255 255 / 0.08);
-  --gradient-soft:
-    radial-gradient(1200px 600px at 10% -10%, rgb(239 68 68 / 0.14), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgb(244 63 94 / 0.08), transparent 60%);
-  --blob-a: rgb(239 68 68 / 0.18);
-  --blob-b: rgb(244 63 94 / 0.1);
-  --pattern-dot: rgb(255 255 255 / 0.05);
+  --panel: rgba(17, 17, 17, 0.72);
+  --hud-corner: #ff2028;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --glow: 0 0 20px rgba(255, 32, 40, 0.4);
+  --glow-sm: 0 0 12px rgba(255, 32, 40, 0.38);
+  --glow-text: 0 0 24px rgba(255, 32, 40, 0.45);
+
+  --gradient-brand: linear-gradient(135deg, #ff4545 0%, #ff2028 100%);
 }
