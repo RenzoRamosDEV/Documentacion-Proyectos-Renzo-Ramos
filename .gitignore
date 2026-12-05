@@ -5,3 +5,9 @@
 _site/
 .vercel
 .env*
+
+# APM dependencies
+apm_modules/
+
+# Requisitos temporales (rpa)
+requirements/
