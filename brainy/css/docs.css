@@ -1,15 +1,15 @@
-/* ---------- Franja de la biblioteca ---------- */
+/* ---------- Franja de la biblioteca ----------
+   Identidad global de la Biblioteca: igual en todos los proyectos y en ambos temas.
+   Es el único sitio de este fichero con colores escritos a mano (y el único rojo). */
 
 .library-bar {
   position: relative;
   z-index: 51;
-  background: linear-gradient(90deg, #991b1b, #dc2626 55%, #e11d48);
-  color: #fff;
+  border-bottom: 1px solid #ff2028;
+  background: #080808;
+  box-shadow: 0 0 12px rgba(255, 32, 40, 0.35);
+  color: #f5f5f5;
   font-size: 0.875rem;
-}
-
-.dark .library-bar {
-  background: linear-gradient(90deg, #450a0a, #7f1d1d 55%, #881337);
 }
 
 .library-bar__inner {
@@ -34,43 +34,96 @@
 .library-bar__home img {
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+  filter: drop-shadow(0 0 4px rgba(255, 32, 40, 0.45));
 }
 
 .library-bar__sep {
-  opacity: 0.7;
+  color: #ff4545;
 }
 
 .library-bar__current {
+  min-width: 0;
+  overflow: hidden;
+  color: #b5b5b5;
   font-weight: 500;
-  opacity: 0.92;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .library-bar__all {
   margin-left: auto;
   padding: 0.25rem 0.625rem;
-  border-radius: 999px;
+  border: 1px solid rgba(255, 40, 48, 0.2);
+  border-radius: 4px;
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
-  transition: background-color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
-.library-bar a:hover,
-.library-bar__all:hover {
+.library-bar__home:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .library-bar__all:hover {
-  background: rgb(255 255 255 / 0.14);
-  text-decoration: none;
+  border-color: #ff2028;
+  box-shadow: 0 0 10px rgba(255, 32, 40, 0.35);
 }
 
 .library-bar a:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #ff4545;
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 4px;
+}
+
+/* ---------- Tema HUD de la documentación ----------
+   Todo el acento sale de las variables del proyecto (--primary, --brand-*), así que cada
+   documentación conserva su color. Se declara en :root, que es el mismo elemento que lleva
+   .dark, y por eso sigue al tema activo. */
+
+:root {
+  --hud-font: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+  --hud-corner: var(--primary);
+  --hud-line: var(--border);
+  --hud-line: color-mix(in srgb, var(--primary) 28%, var(--border));
+  --hud-glow: transparent;
+  --hud-glow: color-mix(in srgb, var(--primary) 45%, transparent);
+  --hud-grid: transparent;
+  --hud-grid: color-mix(in srgb, var(--fg) 5%, transparent);
+}
+
+/* Esquinas HUD (superior izquierda e inferior derecha) sin ocupar pseudoelementos */
+.doc-section .table-wrap,
+.doc-cards > li,
+.doc-section .card {
+  background-image:
+    linear-gradient(var(--hud-corner), var(--hud-corner)),
+    linear-gradient(var(--hud-corner), var(--hud-corner)),
+    linear-gradient(var(--hud-corner), var(--hud-corner)),
+    linear-gradient(var(--hud-corner), var(--hud-corner));
+  background-position:
+    left 5px top 5px,
+    left 5px top 5px,
+    right 5px bottom 5px,
+    right 5px bottom 5px;
+  background-size:
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px;
+  background-repeat: no-repeat;
+}
+
+.doc-section .eyebrow,
+.doc-toc__title,
+.doc-table th {
+  font-family: var(--hud-font);
 }
 
 /* ---------- Documentación: cabecera ---------- */
@@ -83,8 +136,61 @@
 .doc-hero {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(3rem, 8vw, 5rem) clamp(2rem, 5vw, 3rem);
-  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  min-height: clamp(30rem, 72vh, 42rem);
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  border-bottom: 1px solid var(--hud-line);
+}
+
+/* Rejilla técnica tenue */
+.doc-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(var(--hud-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hud-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Mosaico con las capturas del propio proyecto (lo monta docs.js desde data-doc-mosaic) */
+.doc-hero__mosaic {
+  position: absolute;
+  inset: -40% -10% -40% 35%;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  opacity: 0.5;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.doc-hero__mosaic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Fundido: oscuro (o claro) a la izquierda, donde va el texto */
+.doc-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--bg) 45%, transparent);
+  background:
+    linear-gradient(90deg, var(--bg) 40%, color-mix(in srgb, var(--bg) 70%, transparent) 62%, transparent),
+    linear-gradient(180deg, transparent 75%, var(--bg));
+  pointer-events: none;
 }
 
 .doc-hero__inner {
@@ -98,19 +204,55 @@
 }
 
 .doc-hero h1 {
-  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  font-size: clamp(3rem, 8vw, 6rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.doc-hero__sub {
+  display: block;
+  margin-top: 0.15em;
+  color: var(--primary);
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+
+/* Rótulo: línea + texto monoespaciado (anula el estilo de píldora) */
+.doc-hero .doc-hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--brand-ink);
+  font-family: var(--hud-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.doc-hero__kicker::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--primary);
 }
 
 .doc-hero__author {
   color: var(--fg-muted);
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .doc-hero__author a {
-  color: var(--brand-ink);
+  color: var(--fg);
   font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--primary);
 }
 
 .doc-section--related h4 a {
@@ -122,9 +264,83 @@
   color: var(--brand-ink);
 }
 
-.doc-hero__lead {
+.doc-hero__inner > .doc-hero__lead {
+  max-width: 36rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--primary);
   color: var(--fg-muted);
   font-size: 1.125rem;
+}
+
+.doc-hero .doc-hero__meta li {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--hud-font);
+  font-size: 0.75rem;
+}
+
+.doc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Botón principal: claro sobre oscuro (oscuro sobre claro); al pasar el ratón, color del proyecto */
+.doc-hero__start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.doc-hero__start:hover {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: 0 0 20px var(--hud-glow);
+}
+
+.doc-hero__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--fg-muted);
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.doc-hero__icon:hover {
+  border-color: var(--primary);
+  color: var(--fg);
+}
+
+@media (max-width: 52rem) {
+  .doc-hero__mosaic {
+    inset: -40% -60% -40% 15%;
+    opacity: 0.3;
+  }
+
+  .doc-hero__veil {
+    background: linear-gradient(90deg, var(--bg) 55%, transparent);
+  }
 }
 
 .doc-hero__meta {
@@ -145,10 +361,9 @@
 }
 
 .doc-toc details {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
 
 .doc-toc summary {
@@ -194,9 +409,9 @@
 .doc-toc__title {
   padding: 0 0.625rem 0.25rem;
   color: var(--fg-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -209,9 +424,10 @@
 }
 
 .doc-toc a {
+  position: relative;
   display: block;
   padding: 0.375rem 0.625rem;
-  border-radius: 8px;
+  border-radius: 4px;
   color: var(--fg-muted);
   font-size: 0.9375rem;
   line-height: 1.35;
@@ -232,6 +448,17 @@
   font-weight: 600;
 }
 
+/* Sección activa: barra de 2 px y brillo con el color del proyecto */
+.doc-toc a[aria-current='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--hud-glow);
+}
+
 .doc-content {
   min-width: 0;
   max-width: 50rem;
@@ -240,6 +467,11 @@
 .doc-section {
   padding-block: 2.5rem;
   border-top: 1px solid var(--border);
+}
+
+.doc-section .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
 }
 
 .doc-section:first-child {
@@ -305,6 +537,7 @@
 }
 
 .doc-section a:not(.button) {
+  overflow-wrap: anywhere;
   color: var(--brand-ink);
   font-weight: 600;
   text-decoration-thickness: 1px;
@@ -338,10 +571,9 @@ kbd {
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
 }
 
 .doc-table {
@@ -359,17 +591,26 @@ kbd {
 }
 
 .doc-table th {
-  background: var(--bg-elevated);
+  /* Translúcido con el tinte del proyecto, para que se vea la esquina HUD superior */
+  background: var(--brand-tint);
   color: var(--fg-muted);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .doc-table tr:last-child td {
   border-bottom: 0;
+}
+
+.doc-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.doc-table tbody tr:hover {
+  background: var(--brand-tint);
 }
 
 .doc-table td:first-child {
@@ -386,8 +627,8 @@ kbd {
   display: grid;
   gap: 0.375rem;
   padding: 1rem 1.125rem;
-  border: 1px solid var(--glass-border);
-  border-left: 4px solid var(--primary);
+  border: 1px solid var(--hud-line);
+  border-left: 2px solid var(--primary);
   border-radius: var(--radius-sm);
   background: var(--brand-tint);
 }
@@ -397,8 +638,12 @@ kbd {
 }
 
 .callout__title {
-  font-family: var(--font-display);
+  color: var(--brand-ink);
+  font-family: var(--hud-font);
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .doc-section .callout p {
@@ -419,8 +664,91 @@ kbd {
   padding: 1.125rem 1.25rem;
 }
 
+.doc-cards > li,
+.doc-section .card {
+  border-color: var(--hud-line);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .doc-cards > li:hover,
+  .doc-section .card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 18px -4px var(--hud-glow);
+  }
+}
+
 .doc-cards h4 {
   margin: 0;
+}
+
+/* ---------- Bloques de código ---------- */
+
+.doc-section pre {
+  border: 1px solid var(--hud-line);
+  border-radius: var(--radius-sm);
+}
+
+/* docs.js envuelve cada <pre> en .code-block con una barra superior y el botón «Copiar» */
+.doc-section .code-block {
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--hud-line);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+}
+
+.code-block__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2rem;
+  padding: 0 0.375rem 0 0.875rem;
+  border-bottom: 1px solid var(--hud-line);
+  color: var(--code-fg);
+  font-family: var(--hud-font);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.code-block__bar::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 1px;
+  background: var(--primary);
+}
+
+.code-block__copy {
+  min-height: 1.5rem;
+  margin-left: auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--hud-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--code-fg);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.code-block__copy:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--hud-glow);
+}
+
+.doc-section .code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .doc-cards p {
@@ -438,6 +766,12 @@ kbd {
   font-weight: 600;
 }
 
+.doc-section dt,
+.doc-section dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .doc-section dd {
   margin: 0 0 0.75rem;
   color: var(--fg-muted);
@@ -445,6 +779,7 @@ kbd {
 
 .doc-section .shot figcaption {
   text-align: left;
+  font-size: 0.875rem;
 }
 
 .doc-top {
@@ -498,5 +833,52 @@ kbd {
 
   .doc-toc__body {
     padding: 0;
+  }
+}
+
+/* En pantallas muy estrechas la franja compacta su enlace «Ver todos» */
+@media (max-width: 24rem) {
+  .library-bar__all {
+    padding-inline: 0.375rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Barras de desplazamiento: una línea fina del color del proyecto (página e índice) */
+html::-webkit-scrollbar,
+.doc-toc::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track,
+.doc-toc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+.doc-toc::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--primary);
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.doc-toc::-webkit-scrollbar-thumb:hover {
+  border-width: 1px;
+  box-shadow: 0 0 8px var(--hud-glow);
+}
+
+html::-webkit-scrollbar-button,
+.doc-toc::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .doc-toc {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
   }
 }

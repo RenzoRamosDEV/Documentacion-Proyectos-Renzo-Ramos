@@ -200,17 +200,11 @@
 
     <main id="contenido" tabindex="-1">
       <section class="doc-hero" aria-labelledby="doc-title">
-        <div class="hero__backdrop" aria-hidden="true">
-          <div class="hero__pattern"></div>
-          <div class="hero__blob hero__blob--a"></div>
-          <div class="hero__blob hero__blob--b"></div>
-        </div>
+        <div class="doc-hero__mosaic" aria-hidden="true" data-doc-mosaic="assets/screenshots/inicio-oscuro-640.webp, assets/screenshots/explicacion-640.webp, assets/screenshots/taller-640.webp, assets/screenshots/quiz-640.webp"></div>
+        <div class="doc-hero__veil" aria-hidden="true"></div>
         <div class="container doc-hero__inner">
-          <p class="pill">
-            <span class="pill__dot" aria-hidden="true"></span>
-            Documentación
-          </p>
-          <h1 id="doc-title">Brainy, <span class="text-gradient">de punta a punta</span></h1>
+          <p class="pill doc-hero__kicker">Documentación</p>
+          <h1 id="doc-title">Brainy <span class="doc-hero__sub">de punta a punta</span></h1>
           <p class="doc-hero__author">Documentación de Brainy, un proyecto de <a href="https://portafolio-renzoramos.com/" rel="author">Renzo Ramos</a>.</p>
           <p class="doc-hero__lead">
             Una web gratuita y en español para aprender de forma interactiva, con explicaciones
@@ -224,6 +218,15 @@
             <li>Tailwind <span>v4</span></li>
             <li>Supabase</li>
           </ul>
+          <div class="doc-hero__actions">
+            <a class="doc-hero__start" href="#resumen">
+              Empezar a leer
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="doc-hero__icon" href="https://renzoramosdev.github.io/Brainy-Site/" aria-label="Web de Brainy">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>
+            </a>
+          </div>
         </div>
       </section>
 
